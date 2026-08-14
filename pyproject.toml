@@ -1,0 +1,96 @@
+[project]
+name = "django-postgres-multirange"
+dynamic = ["version"]
+description = "PostgreSQL multirange fields for Django, modeled on django.contrib.postgres range fields."
+readme = "README.md"
+license = { text = "BSD-3-Clause" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Omar Bohsali", email = "omar.bohsali@gmail.com" },
+]
+maintainers = [
+    { name = "Omar Bohsali", email = "omar.bohsali@gmail.com" },
+]
+keywords = ["django", "postgres", "postgresql", "multirange", "range"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "django>=5.2",
+    "psycopg>=3.1",
+]
+
+[project.optional-dependencies]
+binary = ["psycopg[binary]>=3.1"]
+dev = [
+    "psycopg[binary]>=3.1",
+    "pytest>=8.0",
+    "pytest-django>=4.9",
+    "ruff>=0.8",
+]
+release = [
+    "build>=1.2",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/omarish/django-postgres-multirange"
+Documentation = "https://github.com/omarish/django-postgres-multirange#readme"
+Repository = "https://github.com/omarish/django-postgres-multirange"
+Issues = "https://github.com/omarish/django-postgres-multirange/issues"
+Changelog = "https://github.com/omarish/django-postgres-multirange/blob/master/CHANGELOG.md"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "django_postgres_multirange/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/django_postgres_multirange",
+    "/tests",
+    "/LICENSE",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/pyproject.toml",
+    "/docker-compose.yml",
+    "/Makefile",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["django_postgres_multirange"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
